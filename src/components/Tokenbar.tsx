@@ -1,6 +1,6 @@
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CircleDashed, Coins, Cpu, type LucideIcon } from "lucide-react";
+import { CircleDashed, Coins, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -107,10 +107,10 @@ export function Component({
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             {title}
           </p>
-          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-1 text-xs font-medium">
-            <Cpu className="size-3.5 text-primary" aria-hidden="true" />
-            {modelName}
-          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Model:{" "}
+            <span className="font-medium text-foreground">{modelName}</span>
+          </p>
         </div>
 
         <div className="flex items-start gap-6 text-right">
