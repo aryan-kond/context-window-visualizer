@@ -1,75 +1,36 @@
-# React + TypeScript + Vite
+# Context Window Visualizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive tool that shows what a language model can still "see" as a conversation grows. Add messages, shrink the window, and compare truncation strategies to watch older messages fall out.
 
-Currently, two official plugins are available:
+**Live demo:** <add your Vercel or Netlify link>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Screenshot](./docs/screenshot.png)
 
-## React Compiler
+## What it shows
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- A segmented bar of token usage by system prompt, user messages, and assistant replies, with utilization and estimated cost
+- Three truncation strategies: no truncation, drop oldest, and keep the system prompt
+- Messages that fall outside the window, dimmed and labeled in the conversation
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Vite, React, TypeScript, Tailwind CSS, shadcn/ui tokens, framer-motion, lucide-react, gpt-tokenizer.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## How it works
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- `src/lib/context.ts` holds the pure logic. `applyWindow` walks from the newest message backwards and keeps the longest recent run that fits.
+- `src/lib/tokenizer.ts` lazy-loads the tokenizer after first paint and falls back to a 4-characters-per-token estimate until it is ready.
+- `src/components/TokenBar.tsx` renders the bar with keyboard and touch support and respects reduced motion.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Limitations
 
-```
+- Token counts come from an OpenAI-style tokenizer, so they are approximate for other models.
+- Prices are examples, and real billing also depends on caching and how history is resent each turn.
+- Real models do not simply "forget" old text in the way the bar suggests. This tool simulates truncation by the application, not attention.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Run locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
