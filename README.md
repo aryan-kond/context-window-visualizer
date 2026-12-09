@@ -2,9 +2,7 @@
 
 An interactive tool that shows what a language model can still "see" as a conversation grows. Add messages, shrink the window, and compare truncation strategies to watch older messages fall out.
 
-**Live demo:** <add your Vercel or Netlify link>
-
-![Screenshot](./docs/screenshot.png)
+**Live demo:** https://context-window-visualizer-six.vercel.app/
 
 ## What it shows
 
