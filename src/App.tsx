@@ -18,11 +18,11 @@ import { cn } from "@/lib/utils";
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const primaryBtn = cn(
-  "rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50",
+  "rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50",
   focusRing,
 );
 const ghostBtn = cn(
-  "rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50",
+  "rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50",
   focusRing,
 );
 
@@ -154,7 +154,7 @@ export default function App() {
                   aria-pressed={strategy === s.id}
                   onClick={() => setStrategy(s.id)}
                   className={cn(
-                    "rounded-lg border px-3 py-2 text-sm transition-colors",
+                    "rounded-full border px-4 py-2 text-sm transition-colors",
                     focusRing,
                     strategy === s.id
                       ? "border-primary bg-primary text-primary-foreground"
