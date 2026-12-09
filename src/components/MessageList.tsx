@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Bot, Settings, User, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CountedMessage, Role } from "@/lib/context";
 
@@ -8,11 +9,10 @@ const ROLE_LABEL: Record<Role, string> = {
   assistant: "Assistant",
 };
 
-// Same colors as the bar segments, so a message is easy to match to its share of the window.
-const ROLE_MARKER: Record<Role, string> = {
-  system: "bg-violet-500",
-  user: "bg-sky-500",
-  assistant: "bg-emerald-500",
+const ROLE_ICON: Record<Role, LucideIcon> = {
+  system: Settings,
+  user: User,
+  assistant: Bot,
 };
 
 interface MessageListProps {
@@ -25,6 +25,7 @@ export function MessageList({ messages, droppedIds }: MessageListProps) {
     <ol className="space-y-2" aria-label="Conversation">
       {messages.map((m) => {
         const outside = droppedIds.has(m.id);
+        const Icon = ROLE_ICON[m.role];
         return (
           <motion.li
             key={m.id}
@@ -37,10 +38,7 @@ export function MessageList({ messages, droppedIds }: MessageListProps) {
             )}
           >
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span
-                className={cn("h-4 w-1 rounded-full", ROLE_MARKER[m.role])}
-                aria-hidden="true"
-              />
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
               <span className="font-medium text-foreground">
                 {ROLE_LABEL[m.role]}
               </span>
