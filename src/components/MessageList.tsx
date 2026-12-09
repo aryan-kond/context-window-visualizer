@@ -9,7 +9,7 @@ const ROLE_LABEL: Record<Role, string> = {
 };
 
 // Same colors as the bar segments, so a message is easy to match to its share of the window.
-const ROLE_DOT: Record<Role, string> = {
+const ROLE_MARKER: Record<Role, string> = {
   system: "bg-violet-500",
   user: "bg-sky-500",
   assistant: "bg-emerald-500",
@@ -38,7 +38,7 @@ export function MessageList({ messages, droppedIds }: MessageListProps) {
           >
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span
-                className={cn("size-2 rounded-full", ROLE_DOT[m.role])}
+                className={cn("h-4 w-1 rounded-full", ROLE_MARKER[m.role])}
                 aria-hidden="true"
               />
               <span className="font-medium text-foreground">
