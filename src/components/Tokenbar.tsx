@@ -1,6 +1,6 @@
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Coins, Cpu } from "lucide-react";
+import { CircleDashed, Coins, Cpu, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -13,8 +13,10 @@ export interface TokenSegment {
   tokens: number;
   /** Price in rupees for one million tokens of this kind. */
   costPerMillion: number;
-  /** Tailwind background class that colours the bar and the legend marker, for example "bg-violet-500". */
+  /** Tailwind background class that colours the bar segment, for example "bg-violet-500". */
   colorClass: string;
+  /** Small neutral icon shown next to the label in the legend and tooltip. */
+  icon?: LucideIcon;
 }
 
 export interface ComponentProps {
@@ -85,6 +87,7 @@ export function Component({
   });
 
   const active = laid.find((l) => l.segment.id === activeId);
+  const ActiveIcon = active?.segment.icon;
 
   const spring = reduced
     ? { duration: 0 }
@@ -222,12 +225,12 @@ export function Component({
                 className="pointer-events-none absolute bottom-full z-10 mb-3 w-[200px] rounded-xl border border-border bg-card p-3 text-xs shadow-xl shadow-black/10 dark:shadow-black/50"
               >
                 <div className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      "h-4 w-1 rounded-full",
-                      active.segment.colorClass,
-                    )}
-                  />
+                  {ActiveIcon && (
+                    <ActiveIcon
+                      className="size-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  )}
                   <span className="font-semibold">{active.segment.label}</span>
                 </div>
                 <dl className="mt-2 space-y-1 text-muted-foreground">
@@ -279,9 +282,15 @@ export function Component({
                   activeId !== null && !isActive && "opacity-50",
                 )}
               >
-                <span
-                  className={cn("h-4 w-1 shrink-0 rounded-full", s.colorClass)}
-                />
+                {s.icon && (
+                  <s.icon
+                    className={cn(
+                      "size-4 shrink-0 transition-colors",
+                      isActive ? "text-foreground" : "text-muted-foreground",
+                    )}
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="min-w-0 flex-1 truncate">{s.label}</span>
                 <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                   {fmtTokens(s.tokens)}
@@ -291,7 +300,7 @@ export function Component({
           );
         })}
         <li className="flex items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground">
-          <span className="h-4 w-1 shrink-0 rounded-full bg-border" />
+          <CircleDashed className="size-4 shrink-0" aria-hidden="true" />
           <span className="flex-1">Free</span>
           <span className="text-xs tabular-nums">{fmtTokens(free)}</span>
         </li>
