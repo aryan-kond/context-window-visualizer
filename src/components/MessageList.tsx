@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Bot, Settings, User, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CountedMessage, Role } from "@/lib/context";
 
@@ -7,12 +6,6 @@ const ROLE_LABEL: Record<Role, string> = {
   system: "System",
   user: "User",
   assistant: "Assistant",
-};
-
-const ROLE_ICON: Record<Role, LucideIcon> = {
-  system: Settings,
-  user: User,
-  assistant: Bot,
 };
 
 interface MessageListProps {
@@ -25,7 +18,6 @@ export function MessageList({ messages, droppedIds }: MessageListProps) {
     <ol className="space-y-2" aria-label="Conversation">
       {messages.map((m) => {
         const outside = droppedIds.has(m.id);
-        const Icon = ROLE_ICON[m.role];
         return (
           <motion.li
             key={m.id}
@@ -38,7 +30,6 @@ export function MessageList({ messages, droppedIds }: MessageListProps) {
             )}
           >
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Icon className="size-4 shrink-0" aria-hidden="true" />
               <span className="font-medium text-foreground">
                 {ROLE_LABEL[m.role]}
               </span>
