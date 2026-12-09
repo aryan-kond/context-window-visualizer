@@ -1,5 +1,4 @@
 import type { TokenSegment } from "@/components/TokenBar";
-import { Bot, Settings, User } from "lucide-react";
 
 export type Role = "system" | "user" | "assistant";
 export type Strategy = "none" | "drop-oldest" | "keep-system";
@@ -90,7 +89,6 @@ export function buildSegments(kept: CountedMessage[]): TokenSegment[] {
       tokens: sum("system"),
       costPerMillion: INPUT_PER_MILLION,
       colorClass: "bg-violet-500",
-      icon: Settings,
     },
     {
       id: "user",
@@ -98,7 +96,6 @@ export function buildSegments(kept: CountedMessage[]): TokenSegment[] {
       tokens: sum("user"),
       costPerMillion: INPUT_PER_MILLION,
       colorClass: "bg-sky-500",
-      icon: User,
     },
     {
       id: "assistant",
@@ -106,7 +103,6 @@ export function buildSegments(kept: CountedMessage[]): TokenSegment[] {
       tokens: sum("assistant"),
       costPerMillion: OUTPUT_PER_MILLION,
       colorClass: "bg-emerald-500",
-      icon: Bot,
     },
   ];
 }
