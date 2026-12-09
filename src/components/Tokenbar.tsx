@@ -112,7 +112,11 @@ export function Component({
 
         <div className="flex items-start gap-6 text-right">
           <div>
-            <p className="text-xs text-muted-foreground">Utilization</p>
+            <p className="text-xs text-muted-foreground">
+              <span className="underline underline-offset-4 decoration-muted-foreground/50">
+                Utilization
+              </span>
+            </p>
             <p
               className={cn(
                 "mt-1 text-2xl font-semibold tabular-nums leading-none",
@@ -129,7 +133,9 @@ export function Component({
           <div>
             <p className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
               <Coins className="size-3" aria-hidden="true" />
-              Est. cost
+              <span className="underline underline-offset-4 decoration-muted-foreground/50">
+                Estimated cost
+              </span>
             </p>
             <p className="mt-1 text-2xl font-semibold tabular-nums leading-none">
               {fmtCost(totalCost)}
