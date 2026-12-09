@@ -223,7 +223,7 @@ export default function App() {
           {tokenizerReady
             ? "Token counts use gpt-tokenizer and are approximate for other models."
             : "Token counts are estimates until the tokenizer finishes loading."}{" "}
-          Cost uses example prices.
+          Cost uses example prices in rupees.
         </footer>
       </main>
     </MotionConfig>

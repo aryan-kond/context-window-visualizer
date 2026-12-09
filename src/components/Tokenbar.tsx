@@ -31,7 +31,7 @@ export interface ComponentProps {
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-const fmtTokens = (n: number) => Math.round(n).toLocaleString("en-US");
+const fmtCost = (n: number) => "₹" + (n < 0.1 ? n.toFixed(4) : n.toFixed(2));
 
 // Tiny amounts keep four decimals, larger ones two
 const fmtCost = (n: number) => "$" + (n < 0.1 ? n.toFixed(4) : n.toFixed(2));

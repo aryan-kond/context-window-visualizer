@@ -72,9 +72,9 @@ export function applyWindow(
   };
 }
 
-// Example prices in dollars per million tokens. Real prices vary by model.
-const INPUT_PER_MILLION = 3;
-const OUTPUT_PER_MILLION = 15;
+// Example prices in rupees per million tokens. Real prices vary by model.
+const INPUT_PER_MILLION = 250;
+const OUTPUT_PER_MILLION = 1250;
 
 export function buildSegments(kept: CountedMessage[]): TokenSegment[] {
   const sum = (role: Role) =>
