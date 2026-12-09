@@ -11,9 +11,9 @@ export interface TokenSegment {
   id: string;
   label: string;
   tokens: number;
-  /** Price in dollars for one million tokens of this kind. */
+  /** Price in rupees for one million tokens of this kind. */
   costPerMillion: number;
-  /** Tailwind background class that colours the bar and the legend dot, for example "bg-violet-500". */
+  /** Tailwind background class that colours the bar and the legend marker, for example "bg-violet-500". */
   colorClass: string;
 }
 
@@ -31,10 +31,10 @@ export interface ComponentProps {
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-const fmtCost = (n: number) => "₹" + (n < 0.1 ? n.toFixed(4) : n.toFixed(2));
+const fmtTokens = (n: number) => Math.round(n).toLocaleString("en-US");
 
 // Tiny amounts keep four decimals, larger ones two
-const fmtCost = (n: number) => "$" + (n < 0.1 ? n.toFixed(4) : n.toFixed(2));
+const fmtCost = (n: number) => "₹" + (n < 0.1 ? n.toFixed(4) : n.toFixed(2));
 
 const fmtPercent = (n: number) =>
   (n > 0 && n < 0.1 ? "<0.1" : n.toFixed(n < 10 ? 1 : 0)) + "%";
@@ -224,7 +224,7 @@ export function Component({
                 <div className="flex items-center gap-2">
                   <span
                     className={cn(
-                      "size-2.5 rounded-full",
+                      "h-4 w-1 rounded-full",
                       active.segment.colorClass,
                     )}
                   />
@@ -280,7 +280,7 @@ export function Component({
                 )}
               >
                 <span
-                  className={cn("size-2.5 shrink-0 rounded-full", s.colorClass)}
+                  className={cn("h-4 w-1 shrink-0 rounded-full", s.colorClass)}
                 />
                 <span className="min-w-0 flex-1 truncate">{s.label}</span>
                 <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
@@ -291,7 +291,7 @@ export function Component({
           );
         })}
         <li className="flex items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground">
-          <span className="size-2.5 shrink-0 rounded-full border border-border bg-muted" />
+          <span className="h-4 w-1 shrink-0 rounded-full bg-border" />
           <span className="flex-1">Free</span>
           <span className="text-xs tabular-nums">{fmtTokens(free)}</span>
         </li>
