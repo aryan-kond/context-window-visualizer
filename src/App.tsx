@@ -2,7 +2,6 @@ import * as React from "react";
 import { MotionConfig } from "framer-motion";
 import { Component as TokenBar } from "@/components/TokenBar";
 import { MessageList } from "@/components/MessageList";
-import { Timeline } from "@/components/Timeline";
 import { Intro } from "@/components/Intro";
 import {
   SAMPLE_EXCHANGES,
@@ -15,19 +14,22 @@ import {
   type Strategy,
 } from "@/lib/context";
 import { countTokens, useTokenizerReady } from "@/lib/tokenizer";
-import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+// One size for every pill button: same height, same border, full width of its grid cell
+const pill = cn(
+  "inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-full border px-5 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
+  focusRing,
+);
 const primaryBtn = cn(
-  "rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50",
-  focusRing,
+  pill,
+  "border-primary bg-primary text-primary-foreground hover:opacity-90",
 );
-const ghostBtn = cn(
-  "rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50",
-  focusRing,
-);
+const ghostBtn = cn(pill, "border-border hover:bg-muted");
+
 const card = "rounded-2xl border border-border bg-card p-5";
 
 const uid = () => crypto.randomUUID();
@@ -49,7 +51,6 @@ export default function App() {
   const [draft, setDraft] = React.useState("");
   const [sampleIndex, setSampleIndex] = React.useState(1);
 
-  const { theme, toggle } = useTheme();
   const tokenizerReady = useTokenizerReady();
 
   // Recount when the exact tokenizer finishes loading.
@@ -108,33 +109,23 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-        <header className="flex items-start justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              What fits in a context window?
-            </h1>
-            <p className="mt-3 max-w-xl text-base text-muted-foreground">
-              A model only sees what fits in its window. Add messages, shrink
-              the window, and choose how the oldest ones get dropped.
-            </p>
-          </div>
-          <button
-            type="button"
-            className={cn(ghostBtn, "shrink-0")}
-            aria-pressed={theme === "dark"}
-            onClick={toggle}
-          >
-            {theme === "dark" ? "Light mode" : "Dark mode"}
-          </button>
+        <header>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            What fits in a context window?
+          </h1>
+          <p className="mt-3 max-w-xl text-base text-muted-foreground">
+            A model only sees what fits in its window. Add messages, shrink the
+            window, and choose how the oldest ones get dropped.
+          </p>
         </header>
 
         <div className="mt-8">
           <Intro />
         </div>
 
-        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[28rem_minmax(0,1fr)]">
-          {/* Left column: stays in view while the conversation scrolls */}
-          <div className="space-y-6 lg:sticky lg:top-6">
+        {/* Both columns stretch to the same height */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-[28rem_minmax(0,1fr)]">
+          <div className="flex flex-col gap-6">
             <TokenBar
               modelName="Demo model"
               maxTokens={maxTokens}
@@ -142,7 +133,10 @@ export default function App() {
               className="max-w-none"
             />
 
-            <section aria-label="Controls" className={cn(card, "space-y-5")}>
+            <section
+              aria-label="Controls"
+              className={cn(card, "flex-1 space-y-5")}
+            >
               <div>
                 <div className="flex items-baseline justify-between">
                   <label htmlFor="window-size" className="text-sm font-medium">
@@ -166,7 +160,7 @@ export default function App() {
 
               <div>
                 <p className="text-sm font-medium">When the window is full</p>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2 grid gap-2">
                   {STRATEGIES.map((s) => (
                     <button
                       key={s.id}
@@ -174,8 +168,7 @@ export default function App() {
                       aria-pressed={strategy === s.id}
                       onClick={() => setStrategy(s.id)}
                       className={cn(
-                        "rounded-full border px-4 py-2 text-sm transition-colors",
-                        focusRing,
+                        pill,
                         strategy === s.id
                           ? "border-primary bg-primary text-primary-foreground"
                           : "border-border hover:bg-muted",
@@ -185,22 +178,18 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-3 text-sm text-muted-foreground">
                   {activeStrategy?.hint}
                 </p>
               </div>
             </section>
           </div>
 
-          {/* Right column: timeline, conversation and composer */}
-          <div className="space-y-6">
-            <Timeline
-              messages={counted}
-              droppedIds={droppedIds}
-              maxTokens={maxTokens}
-            />
-
-            <section aria-label="Conversation" className="space-y-3">
+          <div className="flex flex-col gap-6">
+            <section
+              aria-label="Conversation"
+              className="flex flex-1 flex-col gap-3"
+            >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="text-sm font-medium">Conversation</h2>
                 <p className="text-sm text-muted-foreground" aria-live="polite">
@@ -228,7 +217,7 @@ export default function App() {
                   focusRing,
                 )}
               />
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   className={primaryBtn}
