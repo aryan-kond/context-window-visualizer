@@ -39,6 +39,7 @@ const pairToMessages = ([user, assistant]: [string, string]): Message[] => [
   { id: uid(), role: "assistant", content: assistant },
 ];
 
+// The page opens with a small sample so first-time visitors see something
 const initialMessages = (): Message[] => [
   { id: uid(), role: "system", content: SYSTEM_PROMPT },
   ...pairToMessages(SAMPLE_EXCHANGES[0]),
@@ -75,12 +76,14 @@ export default function App() {
 
   const used = windowed.kept.reduce((sum, m) => sum + m.tokens, 0);
   const status =
-    used > maxTokens
-      ? "Over the limit. A real API would reject this request."
-      : windowed.dropped.length +
-        " of " +
-        counted.length +
-        " messages are outside the window.";
+    counted.length === 0
+      ? "No messages yet."
+      : used > maxTokens
+        ? "Over the limit. A real API would reject this request."
+        : windowed.dropped.length +
+          " of " +
+          counted.length +
+          " messages are outside the window.";
   const activeStrategy = STRATEGIES.find((s) => s.id === strategy);
 
   const addMessage = (role: Role) => {
@@ -100,20 +103,21 @@ export default function App() {
     setSampleIndex((i) => i + 1);
   };
 
-  const reset = () => {
-    setMessages(initialMessages());
-    setSampleIndex(1);
+  // Removes everything, including the sample, so utilization starts from zero
+  const clear = () => {
+    setMessages([]);
+    setSampleIndex(0);
     setDraft("");
   };
 
   return (
     <MotionConfig reducedMotion="user">
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-        <header>
+        <header className="text-center">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             What fits in a context window?
           </h1>
-          <p className="mt-3 max-w-xl text-base text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-xl text-base text-muted-foreground">
             A model only sees what fits in its window. Add messages, shrink the
             window, and choose how the oldest ones get dropped.
           </p>
@@ -199,9 +203,10 @@ export default function App() {
               <MessageList messages={counted} droppedIds={droppedIds} />
             </section>
 
+            {/* Same 16px inner padding as the message boxes so the text lines up */}
             <section
               aria-label="Add messages"
-              className={cn(card, "space-y-3")}
+              className={cn(card, "space-y-3 p-4")}
             >
               <label htmlFor="draft" className="text-sm font-medium">
                 Add a message
@@ -237,8 +242,13 @@ export default function App() {
                 <button type="button" className={ghostBtn} onClick={addSample}>
                   Add sample exchange
                 </button>
-                <button type="button" className={ghostBtn} onClick={reset}>
-                  Reset
+                <button
+                  type="button"
+                  className={ghostBtn}
+                  disabled={messages.length === 0}
+                  onClick={clear}
+                >
+                  Clear conversation
                 </button>
               </div>
             </section>
