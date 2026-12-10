@@ -18,6 +18,13 @@ export interface WindowResult {
   dropped: CountedMessage[];
 }
 
+// Shared by the usage bar and the timeline so a role always has the same color.
+export const ROLE_COLOR: Record<Role, string> = {
+  system: "bg-violet-500",
+  user: "bg-sky-500",
+  assistant: "bg-emerald-500",
+};
+
 export const STRATEGIES: { id: Strategy; label: string; hint: string }[] = [
   {
     id: "none",
@@ -88,21 +95,21 @@ export function buildSegments(kept: CountedMessage[]): TokenSegment[] {
       label: "System prompt",
       tokens: sum("system"),
       costPerMillion: INPUT_PER_MILLION,
-      colorClass: "bg-violet-500",
+      colorClass: ROLE_COLOR.system,
     },
     {
       id: "user",
       label: "User messages",
       tokens: sum("user"),
       costPerMillion: INPUT_PER_MILLION,
-      colorClass: "bg-sky-500",
+      colorClass: ROLE_COLOR.user,
     },
     {
       id: "assistant",
       label: "Assistant replies",
       tokens: sum("assistant"),
       costPerMillion: OUTPUT_PER_MILLION,
-      colorClass: "bg-emerald-500",
+      colorClass: ROLE_COLOR.assistant,
     },
   ];
 }
