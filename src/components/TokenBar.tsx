@@ -93,7 +93,7 @@ export function Component({
     <section
       ref={rootRef}
       className={cn(
-        "w-full max-w-2xl rounded-2xl border border-border bg-card p-5 text-foreground shadow-sm sm:p-6",
+        "flex w-full max-w-2xl flex-col rounded-2xl border border-border bg-card p-5 text-foreground shadow-sm sm:p-6",
         className,
       )}
     >
@@ -153,8 +153,8 @@ export function Component({
         )}
       </p>
 
-      {/* Multi-segment bar */}
-      <div className="mt-3 rounded-xl bg-muted p-1.5">
+      {/* Multi-segment bar in a pill-shaped track */}
+      <div className="mt-3 rounded-full bg-muted p-1.5">
         <div className="relative">
           <div
             role="group"
@@ -217,7 +217,7 @@ export function Component({
                     "clamp(100px, " + active.center + "%, calc(100% - 100px))",
                   x: "-50%",
                 }}
-                className="pointer-events-none absolute bottom-full z-10 mb-3 w-[200px] rounded-xl border border-border bg-card p-3 text-xs shadow-xl shadow-black/10 dark:shadow-black/50"
+                className="pointer-events-none absolute bottom-full z-10 mb-4 w-[200px] rounded-xl border border-border bg-card p-3 text-xs shadow-xl shadow-black/10 dark:shadow-black/50"
               >
                 <p className="font-semibold">{active.segment.label}</p>
                 <dl className="mt-2 space-y-1 text-muted-foreground">
@@ -250,8 +250,8 @@ export function Component({
         </div>
       </div>
 
-      {/* Legend: also drives the highlight */}
-      <ul className="mt-4 grid gap-1 sm:grid-cols-2">
+      {/* Legend: bordered pills that also drive the highlight. mt-auto keeps it at the bottom when the card is stretched. */}
+      <ul className="mt-auto grid gap-2 pt-4 sm:grid-cols-2">
         {segments.map((s) => {
           const isActive = activeId === s.id;
           return (
@@ -264,8 +264,10 @@ export function Component({
                 onBlur={() => setActiveId(null)}
                 onClick={() => setActiveId(s.id)}
                 className={cn(
-                  "flex h-10 w-full items-center gap-2.5 rounded-full px-4 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isActive ? "bg-muted" : "hover:bg-muted/60",
+                  "flex h-10 w-full items-center gap-2.5 rounded-full border px-4 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  isActive
+                    ? "border-foreground/60 bg-muted"
+                    : "border-foreground/30 hover:bg-muted/60",
                   activeId !== null && !isActive && "opacity-50",
                 )}
               >
@@ -277,7 +279,7 @@ export function Component({
             </li>
           );
         })}
-        <li className="flex h-10 items-center gap-2.5 px-4 text-sm text-muted-foreground">
+        <li className="flex h-10 items-center gap-2.5 rounded-full border border-foreground/30 px-4 text-sm text-muted-foreground">
           <span className="flex-1">Free</span>
           <span className="text-xs tabular-nums">{fmtTokens(free)}</span>
         </li>
