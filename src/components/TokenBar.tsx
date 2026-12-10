@@ -264,7 +264,7 @@ export function Component({
                 onBlur={() => setActiveId(null)}
                 onClick={() => setActiveId(s.id)}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-full px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "flex h-10 w-full items-center gap-2.5 rounded-full px-4 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isActive ? "bg-muted" : "hover:bg-muted/60",
                   activeId !== null && !isActive && "opacity-50",
                 )}
@@ -277,7 +277,7 @@ export function Component({
             </li>
           );
         })}
-        <li className="flex items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground">
+        <li className="flex h-10 items-center gap-2.5 px-4 text-sm text-muted-foreground">
           <span className="flex-1">Free</span>
           <span className="text-xs tabular-nums">{fmtTokens(free)}</span>
         </li>
