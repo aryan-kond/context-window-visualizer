@@ -28,7 +28,7 @@ export function MessageList({ messages, droppedIds }: MessageListProps) {
   }, [messages.length]);
 
   return (
-    <div className="relative min-h-[20rem] flex-1">
+    <div className="relative min-h-[16rem] flex-1">
       <div
         ref={scrollRef}
         className="absolute inset-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -52,10 +52,8 @@ export function MessageList({ messages, droppedIds }: MessageListProps) {
                   animate={{ opacity: outside ? 0.5 : 1, y: 0 }}
                   transition={{ duration: 0.2 }}
                   className={cn(
-                    "shrink-0 rounded-xl border p-4 text-sm",
-                    outside
-                      ? "border-dashed border-border"
-                      : "border-border bg-card",
+                    "shrink-0 rounded-xl border border-border p-4 text-sm",
+                    outside && "border-dashed",
                   )}
                 >
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
